@@ -1,12 +1,8 @@
-:root {
-  font-family: "Catamaran", sans-serif;
-  font-size: 1rem;
-}
-
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  font-family: "Catamaran", sans-serif;
 }
 
 ::-webkit-scrollbar {
