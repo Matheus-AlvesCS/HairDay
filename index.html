@@ -10,7 +10,143 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./src/styles/index.css" />
+    <link rel="icon" href="./src/assets/scissors.svg" />
     <title>HairDay</title>
   </head>
-  <body></body>
+  <body>
+    <div id="app">
+      <img src="./src/assets/logo.svg" alt="hairday logo" class="logo" />
+
+      <form>
+        <header>
+          <h1>Agende um atendimento</h1>
+          <p>
+            Selecione data, horário e informe o nome do cliente para criar o
+            agendamento
+          </p>
+        </header>
+
+        <div class="fields">
+          <div class="input-container">
+            <label for="date" class="label">Data</label>
+            <div class="input">
+              <i><img src="./src/assets/calendar.svg" alt="calendário" /></i>
+              <input type="date" id="date" name="date" required />
+            </div>
+          </div>
+
+          <div class="hours-container">
+            <span class="label">Horários</span>
+            <ul
+              id="hours"
+              class="hours"
+              aria-label="horários disponíveis para agendamento"
+            >
+              <li data-period="morning" class="hour-period">Manhã</li>
+              <li
+                data-period="morning"
+                value="09:00"
+                class="hour hour-available"
+              >
+                09:00
+              </li>
+              <li
+                data-period="morning"
+                value="10:00"
+                class="hour hour-unavailable"
+              >
+                10:00
+              </li>
+              <li
+                data-period="morning"
+                value="11:00"
+                class="hour hour-available"
+              >
+                11:00
+              </li>
+              <li
+                data-period="morning"
+                value="12:00"
+                class="hour hour-unavailable"
+              >
+                12:00
+              </li>
+
+              <li data-period="afternoon" class="hour-period">Tarde</li>
+              <li
+                data-period="afternoon"
+                value="13:00"
+                class="hour hour-available"
+              >
+                13:00
+              </li>
+              <li
+                data-period="afternoon"
+                value="14:00"
+                class="hour hour-available"
+              >
+                14:00
+              </li>
+              <li
+                data-period="afternoon"
+                value="15:00"
+                class="hour hour-available"
+              >
+                15:00
+              </li>
+              <li
+                data-period="afternoon"
+                value="16:00"
+                class="hour hour-unavailable"
+              >
+                16:00
+              </li>
+              <li
+                data-period="afternoon"
+                value="17:00"
+                class="hour hour-unavailable"
+              >
+                17:00
+              </li>
+              <li
+                data-period="afternoon"
+                value="18:00"
+                class="hour hour-available"
+              >
+                18:00
+              </li>
+
+              <li data-period="night" class="hour-period">Noite</li>
+              <li data-period="night" value="19:00" class="hour hour-available">
+                19:00
+              </li>
+              <li data-period="night" value="19:00" class="hour hour-available">
+                20:00
+              </li>
+              <li data-period="night" value="19:00" class="hour hour-available">
+                21:00
+              </li>
+            </ul>
+          </div>
+
+          <div class="input-container">
+            <label for="client" class="label">Cliente</label>
+            <div class="input">
+              <i><img src="./src/assets/person.svg" alt="nome do cliente" /></i>
+              <input
+                type="text"
+                id="client"
+                name="client"
+                placeholder="Nome do cliente"
+                required
+              />
+            </div>
+          </div>
+
+          <button type="submit" class="button">Agendar</button>
+        </div>
+      </form>
+      <aside class="schedules"></aside>
+    </div>
+  </body>
 </html>
