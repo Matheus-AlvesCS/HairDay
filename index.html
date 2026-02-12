@@ -146,7 +146,78 @@
 
         <button type="submit" class="button">Agendar</button>
       </form>
-      <aside class="schedules"></aside>
+
+      <aside class="schedules">
+        <header>
+          <div>
+            <h2>Sua agenda</h2>
+            <p>Consulte os seus cortes de cabelo agendados por dia</p>
+          </div>
+
+          <div class="input">
+            <i><img src="./src/assets/calendar.svg" alt="calendário" /></i>
+            <input type="date" id="date" name="date" required />
+          </div>
+        </header>
+
+        <section class="schedule-period">
+          <header>
+            <img src="./src/assets/morning.svg" alt="agendamentos da manhã" />
+            <strong>Manhã</strong>
+            <span>09h - 12h</span>
+          </header>
+
+          <ul id="period-morning" class="period">
+            <li>
+              <strong>11:00</strong>
+              <span>Ryan Dorwat</span>
+              <img src="./src/assets/cancel.svg" alt="cancelar agendamento" />
+            </li>
+          </ul>
+        </section>
+
+        <section class="schedule-period">
+          <header>
+            <img src="./src/assets/afternoon.svg" alt="agendamentos da tarde" />
+            <strong>Tarde</strong>
+            <span>13h - 18h</span>
+          </header>
+
+          <ul id="period-afternoon" class="period">
+            <li>
+              <strong>13:00</strong>
+              <span>Livia Curtis</span>
+              <img src="./src/assets/cancel.svg" alt="cancelar agendamento" />
+            </li>
+            <li>
+              <strong>14:00</strong>
+              <span>Randy Calzoni</span>
+              <img src="./src/assets/cancel.svg" alt="cancelar agendamento" />
+            </li>
+            <li>
+              <strong>15:00</strong>
+              <span>Marley Franci</span>
+              <img src="./src/assets/cancel.svg" alt="cancelar agendamento" />
+            </li>
+          </ul>
+        </section>
+
+        <section class="schedule-period">
+          <header>
+            <img src="./src/assets/night.svg" alt="agendamentos da noite" />
+            <strong>Noite</strong>
+            <span>19h - 21h</span>
+          </header>
+
+          <ul id="period-night" class="period">
+            <li>
+              <strong>20:00</strong>
+              <span>Maria Herwitz</span>
+              <img src="./src/assets/cancel.svg" alt="cancelar agendamento" />
+            </li>
+          </ul>
+        </section>
+      </aside>
     </div>
   </body>
 </html>
