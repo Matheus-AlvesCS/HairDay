@@ -69,3 +69,27 @@ body {
     border: 1.5px solid #846f2e;
   }
 }
+
+@media screen and (max-width: 75rem) {
+  body {
+    font-size: 0.875rem;
+  }
+
+  #app {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    grid-template-areas:
+      "form"
+      "schedules";
+  }
+
+  .logo {
+    width: 7rem;
+  }
+
+  .input {
+    & > input {
+      font-size: 0.875rem;
+    }
+  }
+}

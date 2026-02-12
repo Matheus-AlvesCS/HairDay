@@ -78,4 +78,16 @@
       }
     }
   }
+
+  @media screen and (max-width: 75rem) {
+    padding: 3rem 1.5rem;
+
+    & > header {
+      grid-template-columns: none;
+
+      & > div {
+        margin-bottom: 0.5rem;
+      }
+    }
+  }
 }

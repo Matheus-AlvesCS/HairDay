@@ -93,4 +93,13 @@ form {
       border: 2px solid #dbc170;
     }
   }
+
+  @media screen and (max-width: 75rem) {
+    padding: 3rem 1.5rem;
+    max-width: none;
+
+    & .button {
+      font-size: 0.875rem;
+    }
+  }
 }
