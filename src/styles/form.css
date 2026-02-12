@@ -34,37 +34,6 @@ form {
     gap: 2rem;
     margin-bottom: 1.5rem;
 
-    & .input {
-      display: flex;
-      height: 3rem;
-      width: 100%;
-      border: 1px solid #3e3c41;
-      border-radius: 0.5rem;
-      padding: 0.75rem;
-
-      & > i {
-        margin-right: 0.5rem;
-      }
-
-      & > input {
-        flex: 1;
-        font-size: 1rem;
-        outline: none;
-        border: none;
-        background: transparent;
-        color: #b2afb6;
-
-        &::-webkit-calendar-picker-indicator {
-          cursor: pointer;
-          background: url(../assets/arrow-down.svg) no-repeat center;
-        }
-      }
-
-      &:focus-within {
-        border: 1.5px solid #846f2e;
-      }
-    }
-
     & #hours {
       list-style: none;
       display: grid;
