@@ -4,6 +4,8 @@ import { openingHours } from "../../utils/openingHours.js"
 const hoursList = document.getElementById("hours")
 
 export function hoursLoad({ date }) {
+  hoursList.innerHTML = ""
+
   const availableHours = openingHours.map((hour) => {
     const [scheduleHour] = hour.split(":")
 
