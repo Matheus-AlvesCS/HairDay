@@ -7,3 +7,4 @@ import "./styles/form.css"
 import "./styles/schedules.css"
 
 import "./modules/form/submit.js"
+import "./modules/page-load.js"
