@@ -2,6 +2,7 @@ import dayjs from "dayjs"
 
 const form = document.querySelector("form")
 const selectedDate = document.getElementById("date")
+const clientName = document.getElementById("client")
 
 const today = dayjs().format("YYYY-MM-DD")
 
@@ -12,5 +13,30 @@ selectedDate.max = dayjs(today).add(14, "day").format("YYYY-MM-DD")
 form.onsubmit = (event) => {
   event.preventDefault()
 
-  console.log("Formulário enviado!")
+  try {
+    const id = new Date().getTime()
+
+    const name = clientName.value.trim()
+    if (!name) {
+      return alert("Por favor, informe seu nome!")
+    }
+
+    const hourSelected = document.querySelector(".hour-selected")
+    if (!hourSelected) {
+      return alert("Por favor, selecione um horário disponível!")
+    }
+
+    const [hour] = hourSelected.textContent.split(":")
+
+    const when = dayjs(selectedDate.value).add(hour, "hour")
+
+    console.log({
+      id,
+      name,
+      when,
+    })
+  } catch (error) {
+    alert("Erro ao tentar agendar, tente novamente mais tarde.")
+    console.log(error)
+  }
 }
