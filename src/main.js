@@ -7,5 +7,5 @@ import "./styles/form.css"
 import "./styles/schedules.css"
 
 import "./modules/form/submit.js"
-import "./modules/form/hours-change.js"
+import "./modules/form/date-change.js"
 import "./modules/page-load.js"

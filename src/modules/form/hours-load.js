@@ -1,5 +1,6 @@
 import dayjs from "dayjs"
 import { openingHours } from "../../utils/openingHours.js"
+import { hoursClick } from "./hours-click.js"
 
 const hoursList = document.getElementById("hours")
 
@@ -38,12 +39,14 @@ export function hoursLoad({ date }) {
     hoursList.appendChild(newLi)
   })
 
-  function hourPeriod(text) {
-    const newLi = document.createElement("li")
+  hoursClick()
+}
 
-    newLi.classList.add("hour-period")
-    newLi.textContent = text
+function hourPeriod(text) {
+  const newLi = document.createElement("li")
 
-    hoursList.appendChild(newLi)
-  }
+  newLi.classList.add("hour-period")
+  newLi.textContent = text
+
+  hoursList.appendChild(newLi)
 }
