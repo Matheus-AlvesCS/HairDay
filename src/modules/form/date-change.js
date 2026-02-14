@@ -1,5 +1,7 @@
-import { schedulesDay } from "../schedules/load"
+import { hoursRefresh, schedulesDay } from "../schedules/load"
 
 const selectedDate = document.getElementById("date")
+const scheduleDate = document.getElementById("schedule-date")
 
-selectedDate.onchange = () => schedulesDay()
+selectedDate.onchange = () => hoursRefresh()
+scheduleDate.onchange = () => schedulesDay()

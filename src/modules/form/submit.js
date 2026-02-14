@@ -3,6 +3,7 @@ import { createSchedule } from "../../services/schedule-new"
 
 const form = document.querySelector("form")
 const selectedDate = document.getElementById("date")
+const scheduleDate = document.getElementById("schedule-date")
 const clientName = document.getElementById("client")
 
 const today = dayjs().format("YYYY-MM-DD")
@@ -10,6 +11,8 @@ const today = dayjs().format("YYYY-MM-DD")
 selectedDate.value = today
 selectedDate.min = today
 selectedDate.max = dayjs(today).add(14, "day").format("YYYY-MM-DD")
+
+scheduleDate.value = today
 
 form.onsubmit = async (event) => {
   event.preventDefault()
