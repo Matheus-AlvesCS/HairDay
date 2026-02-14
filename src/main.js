@@ -8,4 +8,5 @@ import "./styles/schedules.css"
 
 import "./modules/form/submit.js"
 import "./modules/form/date-change.js"
+import "./services/api-config.js"
 import "./modules/page-load.js"
