@@ -12,6 +12,7 @@ export function schedulesShow({ dailySchedules }) {
 
     dailySchedules.forEach((schedule) => {
       const newLi = document.createElement("li")
+      newLi.dataset.id = schedule.id
 
       const time = document.createElement("strong")
       time.textContent = dayjs(schedule.when).format("HH:mm")
@@ -22,6 +23,7 @@ export function schedulesShow({ dailySchedules }) {
       const cancelIcon = document.createElement("img")
       cancelIcon.setAttribute("src", "./src/assets/cancel.svg")
       cancelIcon.setAttribute("alt", "cancelar agendamento")
+      cancelIcon.classList.add("cancel-icon")
 
       newLi.append(time, name, cancelIcon)
 
