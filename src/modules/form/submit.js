@@ -1,4 +1,5 @@
 import dayjs from "dayjs"
+import { createSchedule } from "../../services/schedule-new"
 
 const form = document.querySelector("form")
 const selectedDate = document.getElementById("date")
@@ -10,11 +11,11 @@ selectedDate.value = today
 selectedDate.min = today
 selectedDate.max = dayjs(today).add(14, "day").format("YYYY-MM-DD")
 
-form.onsubmit = (event) => {
+form.onsubmit = async (event) => {
   event.preventDefault()
 
   try {
-    const id = new Date().getTime()
+    const id = new Date().getTime().toString()
 
     const name = clientName.value.trim()
     if (!name) {
@@ -30,7 +31,7 @@ form.onsubmit = (event) => {
 
     const when = dayjs(selectedDate.value).add(hour, "hour")
 
-    console.log({
+    await createSchedule({
       id,
       name,
       when,
