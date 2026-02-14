@@ -4,17 +4,23 @@ import { hoursClick } from "./hours-click.js"
 
 const hoursList = document.getElementById("hours")
 
-export function hoursLoad({ date }) {
+export function hoursLoad({ date, dailySchedules }) {
   hoursList.innerHTML = ""
+
+  const unavailableHours = dailySchedules.map((schedule) => {
+    return dayjs(schedule.when).format("HH:mm")
+  })
 
   const availableHours = openingHours.map((hour) => {
     const [scheduleHour] = hour.split(":")
 
     const isHourPast = dayjs(date).add(scheduleHour, "hour").isBefore(dayjs())
 
+    const available = !unavailableHours.includes(hour) && !isHourPast
+
     return {
       hour,
-      available: !isHourPast,
+      available,
     }
   })
 

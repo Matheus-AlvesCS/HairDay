@@ -5,10 +5,12 @@ import { schedulesShow } from "./show"
 const selectedDate = document.getElementById("date")
 const scheduleDate = document.getElementById("schedule-date")
 
-export function hoursRefresh() {
+export async function hoursRefresh() {
   const date = selectedDate.value
 
-  hoursLoad({ date })
+  const dailySchedules = await fetchScheduleByDay({ day: date })
+
+  hoursLoad({ date, dailySchedules })
 }
 
 export async function schedulesDay() {
