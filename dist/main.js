@@ -27,7 +27,150 @@ eval("{__webpack_require__.r(__webpack_exports__);\n/* harmony import */ var day
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
-eval("{__webpack_require__.r(__webpack_exports__);\n/* harmony import */ var _libs_dayjs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./libs/dayjs.js */ \"./src/libs/dayjs.js\");\n/* harmony import */ var _styles_global_css__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./styles/global.css */ \"./src/styles/global.css\");\n/* harmony import */ var _styles_form_css__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./styles/form.css */ \"./src/styles/form.css\");\n/* harmony import */ var _styles_schedules_css__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./styles/schedules.css */ \"./src/styles/schedules.css\");\n\n\n\n\n\n\n\n//# sourceURL=webpack://hairday/./src/main.js?\n}");
+eval("{__webpack_require__.r(__webpack_exports__);\n/* harmony import */ var _libs_dayjs_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./libs/dayjs.js */ \"./src/libs/dayjs.js\");\n/* harmony import */ var _styles_global_css__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./styles/global.css */ \"./src/styles/global.css\");\n/* harmony import */ var _styles_form_css__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./styles/form.css */ \"./src/styles/form.css\");\n/* harmony import */ var _styles_schedules_css__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./styles/schedules.css */ \"./src/styles/schedules.css\");\n/* harmony import */ var _modules_form_submit_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./modules/form/submit.js */ \"./src/modules/form/submit.js\");\n/* harmony import */ var _modules_form_date_change_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./modules/form/date-change.js */ \"./src/modules/form/date-change.js\");\n/* harmony import */ var _modules_schedules_cancel_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./modules/schedules/cancel.js */ \"./src/modules/schedules/cancel.js\");\n/* harmony import */ var _modules_page_load_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./modules/page-load.js */ \"./src/modules/page-load.js\");\n\n\n\n\n\n\n\n\n\n\n\n//# sourceURL=webpack://hairday/./src/main.js?\n}");
+
+/***/ },
+
+/***/ "./src/modules/form/date-change.js"
+/*!*****************************************!*\
+  !*** ./src/modules/form/date-change.js ***!
+  \*****************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+eval("{__webpack_require__.r(__webpack_exports__);\n/* harmony import */ var _schedules_load__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../schedules/load */ \"./src/modules/schedules/load.js\");\n\nconst selectedDate = document.getElementById(\"date\");\nconst scheduleDate = document.getElementById(\"schedule-date\");\nselectedDate.onchange = () => (0,_schedules_load__WEBPACK_IMPORTED_MODULE_0__.hoursRefresh)();\nscheduleDate.onchange = () => (0,_schedules_load__WEBPACK_IMPORTED_MODULE_0__.schedulesDay)();\n\n//# sourceURL=webpack://hairday/./src/modules/form/date-change.js?\n}");
+
+/***/ },
+
+/***/ "./src/modules/form/hours-click.js"
+/*!*****************************************!*\
+  !*** ./src/modules/form/hours-click.js ***!
+  \*****************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+eval("{__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpack_require__.d(__webpack_exports__, {\n/* harmony export */   hoursClick: () => (/* binding */ hoursClick)\n/* harmony export */ });\nfunction hoursClick() {\n  const hours = document.querySelectorAll(\".hour-available\");\n  hours.forEach(available => {\n    available.addEventListener(\"click\", event => {\n      hours.forEach(hour => {\n        hour.classList.remove(\"hour-selected\");\n      });\n      event.target.classList.add(\"hour-selected\");\n    });\n  });\n}\n\n//# sourceURL=webpack://hairday/./src/modules/form/hours-click.js?\n}");
+
+/***/ },
+
+/***/ "./src/modules/form/hours-load.js"
+/*!****************************************!*\
+  !*** ./src/modules/form/hours-load.js ***!
+  \****************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+eval("{__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpack_require__.d(__webpack_exports__, {\n/* harmony export */   hoursLoad: () => (/* binding */ hoursLoad)\n/* harmony export */ });\n/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! dayjs */ \"./node_modules/dayjs/dayjs.min.js\");\n/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_0__);\n/* harmony import */ var _utils_openingHours_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../utils/openingHours.js */ \"./src/utils/openingHours.js\");\n/* harmony import */ var _hours_click_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./hours-click.js */ \"./src/modules/form/hours-click.js\");\n\n\n\nconst hoursList = document.getElementById(\"hours\");\nfunction hoursLoad({\n  date,\n  dailySchedules\n}) {\n  hoursList.innerHTML = \"\";\n  const unavailableHours = dailySchedules.map(schedule => {\n    return dayjs__WEBPACK_IMPORTED_MODULE_0___default()(schedule.when).format(\"HH:mm\");\n  });\n  const availableHours = _utils_openingHours_js__WEBPACK_IMPORTED_MODULE_1__.openingHours.map(hour => {\n    const [scheduleHour] = hour.split(\":\");\n    const isHourPast = dayjs__WEBPACK_IMPORTED_MODULE_0___default()(date).add(scheduleHour, \"hour\").isBefore(dayjs__WEBPACK_IMPORTED_MODULE_0___default()());\n    const available = !unavailableHours.includes(hour) && !isHourPast;\n    return {\n      hour,\n      available\n    };\n  });\n  availableHours.forEach(({\n    hour,\n    available\n  }) => {\n    const newLi = document.createElement(\"li\");\n    newLi.setAttribute(\"value\", hour);\n    newLi.classList.add(\"hour\", available ? \"hour-available\" : \"hour-unavailable\");\n    newLi.textContent = hour;\n    if (hour === \"09:00\") {\n      hourPeriod(\"Manhã\");\n    } else if (hour === \"13:00\") {\n      hourPeriod(\"Tarde\");\n    } else if (hour === \"19:00\") {\n      hourPeriod(\"Noite\");\n    }\n    hoursList.appendChild(newLi);\n  });\n  (0,_hours_click_js__WEBPACK_IMPORTED_MODULE_2__.hoursClick)();\n}\nfunction hourPeriod(text) {\n  const newLi = document.createElement(\"li\");\n  newLi.classList.add(\"hour-period\");\n  newLi.textContent = text;\n  hoursList.appendChild(newLi);\n}\n\n//# sourceURL=webpack://hairday/./src/modules/form/hours-load.js?\n}");
+
+/***/ },
+
+/***/ "./src/modules/form/submit.js"
+/*!************************************!*\
+  !*** ./src/modules/form/submit.js ***!
+  \************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+eval("{__webpack_require__.r(__webpack_exports__);\n/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! dayjs */ \"./node_modules/dayjs/dayjs.min.js\");\n/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_0__);\n/* harmony import */ var _services_schedule_new__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../services/schedule-new */ \"./src/services/schedule-new.js\");\n/* harmony import */ var _schedules_load__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../schedules/load */ \"./src/modules/schedules/load.js\");\n\n\n\nconst form = document.querySelector(\"form\");\nconst selectedDate = document.getElementById(\"date\");\nconst scheduleDate = document.getElementById(\"schedule-date\");\nconst clientName = document.getElementById(\"client\");\nconst today = dayjs__WEBPACK_IMPORTED_MODULE_0___default()().format(\"YYYY-MM-DD\");\nselectedDate.value = today;\nselectedDate.min = today;\nselectedDate.max = dayjs__WEBPACK_IMPORTED_MODULE_0___default()(today).add(14, \"day\").format(\"YYYY-MM-DD\");\nscheduleDate.value = today;\nform.onsubmit = async event => {\n  event.preventDefault();\n  try {\n    const id = new Date().getTime().toString();\n    const name = clientName.value.trim();\n    if (!name) {\n      return alert(\"Por favor, informe seu nome!\");\n    }\n    const hourSelected = document.querySelector(\".hour-selected\");\n    if (!hourSelected) {\n      return alert(\"Por favor, selecione um horário disponível!\");\n    }\n    const [hour] = hourSelected.textContent.split(\":\");\n    const when = dayjs__WEBPACK_IMPORTED_MODULE_0___default()(selectedDate.value).add(hour, \"hour\");\n    await (0,_services_schedule_new__WEBPACK_IMPORTED_MODULE_1__.createSchedule)({\n      id,\n      name,\n      when\n    });\n    await (0,_schedules_load__WEBPACK_IMPORTED_MODULE_2__.schedulesDay)();\n  } catch (error) {\n    alert(\"Erro ao tentar agendar, tente novamente mais tarde.\");\n    console.log(error);\n  }\n};\n\n//# sourceURL=webpack://hairday/./src/modules/form/submit.js?\n}");
+
+/***/ },
+
+/***/ "./src/modules/page-load.js"
+/*!**********************************!*\
+  !*** ./src/modules/page-load.js ***!
+  \**********************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+eval("{__webpack_require__.r(__webpack_exports__);\n/* harmony import */ var _schedules_load__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./schedules/load */ \"./src/modules/schedules/load.js\");\n\naddEventListener(\"DOMContentLoaded\", () => {\n  (0,_schedules_load__WEBPACK_IMPORTED_MODULE_0__.hoursRefresh)();\n  (0,_schedules_load__WEBPACK_IMPORTED_MODULE_0__.schedulesDay)();\n});\n\n//# sourceURL=webpack://hairday/./src/modules/page-load.js?\n}");
+
+/***/ },
+
+/***/ "./src/modules/schedules/cancel.js"
+/*!*****************************************!*\
+  !*** ./src/modules/schedules/cancel.js ***!
+  \*****************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+eval("{__webpack_require__.r(__webpack_exports__);\n/* harmony import */ var _services_schedule_delete__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../services/schedule-delete */ \"./src/services/schedule-delete.js\");\n/* harmony import */ var _load__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./load */ \"./src/modules/schedules/load.js\");\n\n\nconst periods = document.querySelectorAll(\".period\");\nperiods.forEach(period => {\n  period.addEventListener(\"click\", async event => {\n    if (event.target.classList.contains(\"cancel-icon\")) {\n      const parent = event.target.parentNode;\n      const scheduleId = parent.dataset.id;\n      if (scheduleId) {\n        const confirmDelete = confirm(\"Tem certeza que deseja cancelar este agendamento?\");\n        if (confirmDelete) {\n          await (0,_services_schedule_delete__WEBPACK_IMPORTED_MODULE_0__.deleteSchedule)({\n            id: scheduleId\n          });\n          await (0,_load__WEBPACK_IMPORTED_MODULE_1__.schedulesDay)();\n          await (0,_load__WEBPACK_IMPORTED_MODULE_1__.hoursRefresh)();\n        }\n      }\n    }\n  });\n});\n\n//# sourceURL=webpack://hairday/./src/modules/schedules/cancel.js?\n}");
+
+/***/ },
+
+/***/ "./src/modules/schedules/load.js"
+/*!***************************************!*\
+  !*** ./src/modules/schedules/load.js ***!
+  \***************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+eval("{__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpack_require__.d(__webpack_exports__, {\n/* harmony export */   hoursRefresh: () => (/* binding */ hoursRefresh),\n/* harmony export */   schedulesDay: () => (/* binding */ schedulesDay)\n/* harmony export */ });\n/* harmony import */ var _services_schedule_fetch_by_day__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../services/schedule-fetch-by-day */ \"./src/services/schedule-fetch-by-day.js\");\n/* harmony import */ var _form_hours_load__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../form/hours-load */ \"./src/modules/form/hours-load.js\");\n/* harmony import */ var _show__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./show */ \"./src/modules/schedules/show.js\");\n\n\n\nconst selectedDate = document.getElementById(\"date\");\nconst scheduleDate = document.getElementById(\"schedule-date\");\nasync function hoursRefresh() {\n  const date = selectedDate.value;\n  const dailySchedules = await (0,_services_schedule_fetch_by_day__WEBPACK_IMPORTED_MODULE_0__.fetchScheduleByDay)({\n    day: date\n  });\n  (0,_form_hours_load__WEBPACK_IMPORTED_MODULE_1__.hoursLoad)({\n    date,\n    dailySchedules\n  });\n}\nasync function schedulesDay() {\n  const day = scheduleDate.value;\n  const dailySchedules = await (0,_services_schedule_fetch_by_day__WEBPACK_IMPORTED_MODULE_0__.fetchScheduleByDay)({\n    day\n  });\n  (0,_show__WEBPACK_IMPORTED_MODULE_2__.schedulesShow)({\n    dailySchedules\n  });\n}\n\n//# sourceURL=webpack://hairday/./src/modules/schedules/load.js?\n}");
+
+/***/ },
+
+/***/ "./src/modules/schedules/show.js"
+/*!***************************************!*\
+  !*** ./src/modules/schedules/show.js ***!
+  \***************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+eval("{__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpack_require__.d(__webpack_exports__, {\n/* harmony export */   schedulesShow: () => (/* binding */ schedulesShow)\n/* harmony export */ });\n/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! dayjs */ \"./node_modules/dayjs/dayjs.min.js\");\n/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_0__);\n\nconst periodMorning = document.getElementById(\"period-morning\");\nconst periodAfternoon = document.getElementById(\"period-afternoon\");\nconst periodNight = document.getElementById(\"period-night\");\nfunction schedulesShow({\n  dailySchedules\n}) {\n  try {\n    periodMorning.innerHTML = \"\";\n    periodAfternoon.innerHTML = \"\";\n    periodNight.innerHTML = \"\";\n    dailySchedules.forEach(schedule => {\n      const newLi = document.createElement(\"li\");\n      newLi.dataset.id = schedule.id;\n      const time = document.createElement(\"strong\");\n      time.textContent = dayjs__WEBPACK_IMPORTED_MODULE_0___default()(schedule.when).format(\"HH:mm\");\n      const name = document.createElement(\"span\");\n      name.textContent = schedule.name;\n      const cancelIcon = document.createElement(\"img\");\n      cancelIcon.setAttribute(\"src\", \"./src/assets/cancel.svg\");\n      cancelIcon.setAttribute(\"alt\", \"cancelar agendamento\");\n      cancelIcon.classList.add(\"cancel-icon\");\n      newLi.append(time, name, cancelIcon);\n      if (dayjs__WEBPACK_IMPORTED_MODULE_0___default()(schedule.when).hour() <= 12) {\n        periodMorning.appendChild(newLi);\n      } else if (dayjs__WEBPACK_IMPORTED_MODULE_0___default()(schedule.when).hour() > 12 && dayjs__WEBPACK_IMPORTED_MODULE_0___default()(schedule.when).hour() <= 18) {\n        periodAfternoon.appendChild(newLi);\n      } else {\n        periodNight.appendChild(newLi);\n      }\n    });\n  } catch (error) {\n    alert(\"Não foi possível exibir os agendamentos, tente novamente mais tarde.\");\n  }\n}\n\n//# sourceURL=webpack://hairday/./src/modules/schedules/show.js?\n}");
+
+/***/ },
+
+/***/ "./src/services/api-config.js"
+/*!************************************!*\
+  !*** ./src/services/api-config.js ***!
+  \************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+eval("{__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpack_require__.d(__webpack_exports__, {\n/* harmony export */   apiConfig: () => (/* binding */ apiConfig)\n/* harmony export */ });\nconst apiConfig = {\n  baseURL: \"http://localhost:3333\"\n};\n\n//# sourceURL=webpack://hairday/./src/services/api-config.js?\n}");
+
+/***/ },
+
+/***/ "./src/services/schedule-delete.js"
+/*!*****************************************!*\
+  !*** ./src/services/schedule-delete.js ***!
+  \*****************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+eval("{__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpack_require__.d(__webpack_exports__, {\n/* harmony export */   deleteSchedule: () => (/* binding */ deleteSchedule)\n/* harmony export */ });\n/* harmony import */ var _api_config_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./api-config.js */ \"./src/services/api-config.js\");\n\nasync function deleteSchedule({\n  id\n}) {\n  try {\n    await fetch(`${_api_config_js__WEBPACK_IMPORTED_MODULE_0__.apiConfig.baseURL}/schedules/${id}`, {\n      method: \"DELETE\"\n    });\n    alert(\"Agendamento deletado com sucesso!\");\n  } catch (error) {\n    alert(\"Não foi possível remover o agendamento.\");\n    console.log(error);\n  }\n}\n\n//# sourceURL=webpack://hairday/./src/services/schedule-delete.js?\n}");
+
+/***/ },
+
+/***/ "./src/services/schedule-fetch-by-day.js"
+/*!***********************************************!*\
+  !*** ./src/services/schedule-fetch-by-day.js ***!
+  \***********************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+eval("{__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpack_require__.d(__webpack_exports__, {\n/* harmony export */   fetchScheduleByDay: () => (/* binding */ fetchScheduleByDay)\n/* harmony export */ });\n/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! dayjs */ \"./node_modules/dayjs/dayjs.min.js\");\n/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_0__);\n/* harmony import */ var _api_config__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./api-config */ \"./src/services/api-config.js\");\n\n\nasync function fetchScheduleByDay({\n  day\n}) {\n  try {\n    const response = await fetch(`${_api_config__WEBPACK_IMPORTED_MODULE_1__.apiConfig.baseURL}/schedules`);\n    const data = await response.json();\n    const dailySchedules = data.filter(schedule => dayjs__WEBPACK_IMPORTED_MODULE_0___default()(day).isSame(schedule.when, \"day\"));\n    return dailySchedules;\n  } catch (error) {\n    alert(\"Não foi possível buscar os agendamentos, tente novamente mais tarde.\");\n    console.log(error);\n  }\n}\n\n//# sourceURL=webpack://hairday/./src/services/schedule-fetch-by-day.js?\n}");
+
+/***/ },
+
+/***/ "./src/services/schedule-new.js"
+/*!**************************************!*\
+  !*** ./src/services/schedule-new.js ***!
+  \**************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+eval("{__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpack_require__.d(__webpack_exports__, {\n/* harmony export */   createSchedule: () => (/* binding */ createSchedule)\n/* harmony export */ });\n/* harmony import */ var _api_config__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./api-config */ \"./src/services/api-config.js\");\n\nasync function createSchedule({\n  id,\n  name,\n  when\n}) {\n  try {\n    await fetch(`${_api_config__WEBPACK_IMPORTED_MODULE_0__.apiConfig.baseURL}/schedules`, {\n      method: \"POST\",\n      headers: {\n        \"Content-Type\": \"application/json\"\n      },\n      body: JSON.stringify({\n        id,\n        name,\n        when\n      })\n    });\n    alert(\"Agendamento realizado com sucesso!\");\n  } catch (error) {\n    alert(\"Não foi possível realizar o agendamento, tente novamente mais tarde.\");\n    console.log(error);\n  }\n}\n\n//# sourceURL=webpack://hairday/./src/services/schedule-new.js?\n}");
+
+/***/ },
+
+/***/ "./src/utils/openingHours.js"
+/*!***********************************!*\
+  !*** ./src/utils/openingHours.js ***!
+  \***********************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+eval("{__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpack_require__.d(__webpack_exports__, {\n/* harmony export */   openingHours: () => (/* binding */ openingHours)\n/* harmony export */ });\nconst openingHours = [\"09:00\", \"10:00\", \"11:00\", \"12:00\", \"13:00\", \"14:00\", \"15:00\", \"16:00\", \"17:00\", \"18:00\", \"19:00\", \"20:00\", \"21:00\"];\n\n//# sourceURL=webpack://hairday/./src/utils/openingHours.js?\n}");
 
 /***/ },
 
@@ -60,7 +203,7 @@ eval("{__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpa
 (module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
-eval("{__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpack_require__.d(__webpack_exports__, {\n/* harmony export */   \"default\": () => (__WEBPACK_DEFAULT_EXPORT__)\n/* harmony export */ });\n/* harmony import */ var _node_modules_css_loader_dist_runtime_noSourceMaps_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../node_modules/css-loader/dist/runtime/noSourceMaps.js */ \"./node_modules/css-loader/dist/runtime/noSourceMaps.js\");\n/* harmony import */ var _node_modules_css_loader_dist_runtime_noSourceMaps_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_css_loader_dist_runtime_noSourceMaps_js__WEBPACK_IMPORTED_MODULE_0__);\n/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../node_modules/css-loader/dist/runtime/api.js */ \"./node_modules/css-loader/dist/runtime/api.js\");\n/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1__);\n// Imports\n\n\nvar ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1___default()((_node_modules_css_loader_dist_runtime_noSourceMaps_js__WEBPACK_IMPORTED_MODULE_0___default()));\n// Module\n___CSS_LOADER_EXPORT___.push([module.id, `.schedules {\r\n  grid-area: schedules;\r\n  padding: 5rem 7rem;\r\n\r\n  & > header {\r\n    display: grid;\r\n    grid-template-columns: 1fr auto;\r\n    align-items: center;\r\n    margin-bottom: 2rem;\r\n\r\n    & h2 {\r\n      line-height: 32px;\r\n      color: #f5f4f5;\r\n    }\r\n\r\n    & p {\r\n      font:\r\n        400 0.875rem/20px \"Catamaran\",\r\n        sans-serif;\r\n      color: #98959d;\r\n    }\r\n  }\r\n\r\n  & .schedule-period {\r\n    border: 1px solid #2e2c30;\r\n    border-radius: 0.5rem;\r\n    margin-bottom: 1.5rem;\r\n\r\n    & > header {\r\n      padding: 0.75rem 1.25rem;\r\n      border-bottom: 1px solid #2e2c30;\r\n      display: flex;\r\n      align-items: center;\r\n\r\n      & img {\r\n        margin-right: 0.75rem;\r\n      }\r\n\r\n      & strong {\r\n        font:\r\n          400 0.875rem/20px \"Catamaran\",\r\n          sans-serif;\r\n        color: #98959d;\r\n        margin-right: auto;\r\n      }\r\n\r\n      & span {\r\n        font:\r\n          400 0.875rem/20px \"Catamaran\",\r\n          sans-serif;\r\n        color: #7a767f;\r\n      }\r\n    }\r\n\r\n    & > .period {\r\n      list-style: none;\r\n      padding: 1.25rem;\r\n      display: flex;\r\n      flex-direction: column;\r\n      gap: 0.5rem;\r\n\r\n      & > li {\r\n        display: flex;\r\n        align-items: center;\r\n\r\n        & strong {\r\n          margin-right: 1.25rem;\r\n        }\r\n\r\n        & img {\r\n          margin-left: auto;\r\n          cursor: pointer;\r\n\r\n          &:hover {\r\n            opacity: 0.75;\r\n          }\r\n        }\r\n      }\r\n    }\r\n  }\r\n\r\n  @media screen and (max-width: 75rem) {\r\n    padding: 3rem 1.5rem;\r\n\r\n    & > header {\r\n      grid-template-columns: none;\r\n\r\n      & > div {\r\n        margin-bottom: 0.5rem;\r\n      }\r\n    }\r\n  }\r\n}\r\n`, \"\"]);\n// Exports\n/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);\n\n\n//# sourceURL=webpack://hairday/./src/styles/schedules.css?./node_modules/css-loader/dist/cjs.js\n}");
+eval("{__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpack_require__.d(__webpack_exports__, {\n/* harmony export */   \"default\": () => (__WEBPACK_DEFAULT_EXPORT__)\n/* harmony export */ });\n/* harmony import */ var _node_modules_css_loader_dist_runtime_noSourceMaps_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../node_modules/css-loader/dist/runtime/noSourceMaps.js */ \"./node_modules/css-loader/dist/runtime/noSourceMaps.js\");\n/* harmony import */ var _node_modules_css_loader_dist_runtime_noSourceMaps_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_css_loader_dist_runtime_noSourceMaps_js__WEBPACK_IMPORTED_MODULE_0__);\n/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../node_modules/css-loader/dist/runtime/api.js */ \"./node_modules/css-loader/dist/runtime/api.js\");\n/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1__);\n// Imports\n\n\nvar ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1___default()((_node_modules_css_loader_dist_runtime_noSourceMaps_js__WEBPACK_IMPORTED_MODULE_0___default()));\n// Module\n___CSS_LOADER_EXPORT___.push([module.id, `.schedules {\r\n  grid-area: schedules;\r\n  padding: 5rem 7rem;\r\n\r\n  & > header {\r\n    display: grid;\r\n    grid-template-columns: 1fr auto;\r\n    align-items: center;\r\n    margin-bottom: 2rem;\r\n\r\n    & h2 {\r\n      line-height: 32px;\r\n      color: #f5f4f5;\r\n    }\r\n\r\n    & p {\r\n      font:\r\n        400 0.875rem/20px \"Catamaran\",\r\n        sans-serif;\r\n      color: #98959d;\r\n    }\r\n  }\r\n\r\n  & .schedule-period {\r\n    border: 1px solid #2e2c30;\r\n    border-radius: 0.5rem;\r\n    margin-bottom: 1.5rem;\r\n\r\n    & > header {\r\n      padding: 0.75rem 1.25rem;\r\n      border-bottom: 1px solid #2e2c30;\r\n      display: flex;\r\n      align-items: center;\r\n\r\n      & img {\r\n        margin-right: 0.75rem;\r\n      }\r\n\r\n      & strong {\r\n        font:\r\n          400 0.875rem/20px \"Catamaran\",\r\n          sans-serif;\r\n        color: #98959d;\r\n        margin-right: auto;\r\n      }\r\n\r\n      & span {\r\n        font:\r\n          400 0.875rem/20px \"Catamaran\",\r\n          sans-serif;\r\n        color: #7a767f;\r\n      }\r\n    }\r\n\r\n    & > .period {\r\n      list-style: none;\r\n      padding: 1.25rem;\r\n      display: flex;\r\n      flex-direction: column;\r\n      gap: 0.5rem;\r\n\r\n      & > li {\r\n        display: flex;\r\n        align-items: center;\r\n\r\n        & strong {\r\n          margin-right: 1.25rem;\r\n        }\r\n\r\n        & .cancel-icon {\r\n          margin-left: auto;\r\n          cursor: pointer;\r\n\r\n          &:hover {\r\n            opacity: 0.75;\r\n          }\r\n        }\r\n      }\r\n    }\r\n  }\r\n\r\n  @media screen and (max-width: 75rem) {\r\n    padding: 3rem 1.5rem;\r\n\r\n    & > header {\r\n      grid-template-columns: none;\r\n\r\n      & > div {\r\n        margin-bottom: 0.5rem;\r\n      }\r\n    }\r\n  }\r\n}\r\n`, \"\"]);\n// Exports\n/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);\n\n\n//# sourceURL=webpack://hairday/./src/styles/schedules.css?./node_modules/css-loader/dist/cjs.js\n}");
 
 /***/ },
 
