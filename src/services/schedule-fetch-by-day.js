@@ -9,12 +9,11 @@ export async function fetchScheduleByDay({ day }) {
     const dailySchedules = data.filter((schedule) =>
       dayjs(day).isSame(schedule.when, "day"),
     )
-    console.log(dailySchedules)
 
     return dailySchedules
   } catch (error) {
     alert(
-      "Não foi possível carregar os agendamentos, tente novamente mais tarde.",
+      "Não foi possível buscar os agendamentos, tente novamente mais tarde.",
     )
     console.log(error)
   }

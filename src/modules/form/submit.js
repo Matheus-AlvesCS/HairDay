@@ -1,5 +1,6 @@
 import dayjs from "dayjs"
 import { createSchedule } from "../../services/schedule-new"
+import { schedulesDay } from "../schedules/load"
 
 const form = document.querySelector("form")
 const selectedDate = document.getElementById("date")
@@ -39,6 +40,8 @@ form.onsubmit = async (event) => {
       name,
       when,
     })
+
+    await schedulesDay()
   } catch (error) {
     alert("Erro ao tentar agendar, tente novamente mais tarde.")
     console.log(error)
